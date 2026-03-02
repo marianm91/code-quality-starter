@@ -1,0 +1,96 @@
+parameters:
+    level: 9  # Maximum strictness
+
+    paths:
+        - src
+        - tests
+
+    excludePaths:
+        - src/Kernel.php
+        - tests/bootstrap.php
+
+    # Symfony-specific configuration
+    symfony:
+        container_xml_path: var/cache/dev/App_KernelDevDebugContainer.xml
+        console_application_loader: tests/console_application_loader.php
+
+    # Doctrine-specific configuration
+    doctrine:
+        repositoryClass: Doctrine\ORM\EntityRepository
+        objectManagerLoader: tests/object-manager.php
+
+    # Strict type checking
+    strictRules:
+        allRules: true
+        booleansInConditions: true
+        uselessCast: true
+        requireParentConstructorCall: true
+        disallowedConstructs: true
+        overwriteVariablesWithLoop: true
+        closureUsesThis: true
+        matchingInheritedMethodNames: true
+        numericOperandsInArithmeticOperators: true
+        strictCalls: true
+        switchConditionsMatchingType: true
+        noVariableVariables: true
+
+    # API Platform specific
+    reportUnmatchedIgnoredErrors: true
+    checkMissingIterableValueType: true
+    checkGenericClassInNonGenericObjectType: true
+    checkMissingCallableSignature: true
+    checkUninitializedProperties: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    checkImplicitMixed: true
+    checkBenevolentUnionTypes: true
+
+    # Additional strict checks
+    checkAlwaysTrueCheckTypeFunctionCall: true
+    checkAlwaysTrueInstanceof: true
+    checkAlwaysTrueStrictComparison: true
+    checkClassCaseSensitivity: true
+    checkFunctionArgumentTypes: true
+    checkFunctionNameCase: true
+    checkInternalClassCaseSensitivity: true
+    checkMissingClosureNativeReturnTypehintRule: true
+    checkPhpDocMissingParamType: true
+    checkPhpDocMethodSignatures: true
+    checkExplicitMixedMissingReturn: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+
+    # Bleeding edge features
+    polluteScopeWithLoopInitialAssignments: false
+    polluteScopeWithAlwaysIterableForeach: false
+    checkAlwaysTrueCheckTypeFunctionCall: true
+    treatPhpDocTypesAsCertain: false
+
+    # Exception rules
+    exceptions:
+        check:
+            missingCheckedExceptionInThrows: true
+            tooWideThrowType: true
+        checkedExceptionClasses:
+            - LogicException
+            - InvalidArgumentException
+        implicitThrows: false
+
+    # Ignore errors (customize as needed)
+    ignoreErrors:
+        # Symfony DI
+        - '#Cannot call method [a-zA-Z0-9_]+\(\) on Symfony\\Component\\DependencyInjection\\ContainerInterface\|null#'
+
+        # API Platform metadata
+        - '#Property [a-zA-Z0-9\\_]+::\$[a-zA-Z0-9_]+ is never read, only written#'
+          path: src/Entity/*
+          count: 1
+
+    # Custom rules
+    rules:
+        - App\PHPStan\Rule\CustomOperationAttributeRule
+
+includes:
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon

@@ -1,0 +1,49 @@
+api_platform:
+    title: 'My API'
+    version: '1.0.0'
+    description: 'API Platform + Custom Controllers'
+
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']
+
+    # Enable OpenAPI documentation
+    enable_swagger_ui: true
+    enable_swagger: true
+
+    # Configure OpenAPI
+    openapi:
+        contact:
+            name: API Support
+        license:
+            name: Proprietary
+
+    # Mapping configuration
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Entity'
+
+    # Doctrine ORM support
+    doctrine:
+        enabled: true
+
+    # Format configuration
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+        html: ['text/html']
+
+    # Pagination defaults
+    collection:
+        pagination:
+            enabled: true
+            client_enabled: true
+            client_items_per_page: true
+            items_per_page: 30
+            maximum_items_per_page: 100
+
+    # Exception handling
+    exception_to_status:
+        Symfony\Component\Serializer\Exception\ExceptionInterface: 400
+        ApiPlatform\Exception\InvalidArgumentException: 400

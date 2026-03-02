@@ -1,0 +1,9 @@
+# Add this to your config/services.yaml file
+
+services:
+    # OpenAPI decorator for custom operations
+    App\OpenApi\CustomOperationDecorator:
+        decorates: 'api_platform.openapi.factory'
+        arguments:
+            $decorated: '@.inner'
+            $router: '@router'
