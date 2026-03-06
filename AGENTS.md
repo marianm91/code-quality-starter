@@ -1,19 +1,6 @@
-# AGENTS.md (v2.0 - Split Origin)
+# Coding Conventions
 
-## 🎯 Quick Context
-- **Stack**: Symfony 8.4 (API) + React 19 (SPA) + Caddy.
-- **Local Domains**: `app.sc.local` (Frontend), `api.sc.local` (Backend).
-- **Core Rule**: React Compiler is active. **No** `useMemo`, `useCallback`, or `React.memo`.
-
-## 🛠️ Infrastructure (Split Method)
-- **Frontend URL**: `https://app.sc.local`
-- **Backend URL**: `https://api.sc.local/api`
-- **Mercure URL**: `https://api.sc.local/.well-known/mercure`
-- **Auth**: JWT (Short TTL) + Refresh Cookie (HttpOnly). `allow_credentials: true` is required in CORS.
-
-
-
-## 🔧 Backend Conventions
+## Backend Conventions
 
 ### API Platform vs Custom Controllers
 - **Default to API Platform**: Use `#[ApiResource]` on entities for standard CRUD operations.
@@ -29,7 +16,7 @@
 - **Controllers**: Use Symfony's `EntityValueResolver` — type-hint entities directly in controller method parameters (e.g., `show(Creator $creator)`) instead of manually fetching by ID. Symfony handles the 404 automatically.
 - **Controller Users**: Use `#[CurrentUser]` to inject the authenticated user directly into controller methods (e.g., `create(#[CurrentUser] User $user)`).
 - **File Uploads**: Use `#[MapUploadedFile]` to inject uploaded files directly into controller parameters with declarative `Assert` constraints. Never pull files manually from the Request object.
-- **Migrations**: Always create a Doctrine migration in `backend/migrations/` for schema changes. Run via `docker compose exec php php bin/console doctrine:migrations:migrate`. Never use `doctrine:schema:update` alone.
+- **Migrations**: Always create a Doctrine migration for schema changes. Run via `php bin/console doctrine:migrations:migrate`. Never use `doctrine:schema:update` alone.
 
 ### Code Quality Standards (Enforced by PHPStan Level 9 + Strict Rules)
 - **Strict Typing**: ALWAYS add `declare(strict_types=1);` to every PHP file. No exceptions.
@@ -90,7 +77,7 @@ class Campaign
 }
 ```
 
-## 🎨 Frontend Conventions (React 19 + TypeScript)
+## Frontend Conventions (React 19 + TypeScript)
 
 ### React Compiler Rules
 - **NO `useMemo`** - React Compiler optimizes automatically
@@ -291,25 +278,16 @@ export function CampaignForm(): JSX.Element {
 }
 ```
 
-## ⚡ Agent Operational Shortcuts
-- **New Feature**: Backend (DTO -> Service -> Controller) -> Frontend (Query Hook -> Component -> UI)
+## Development Workflow
+
+### New Feature Development
+- **Backend**: DTO -> Service -> Controller
+- **Frontend**: Query Hook -> Component -> UI
 - **Forms**: Zod schema -> React Hook Form -> Submit mutation
 - **Data Fetching**: Create `useQuery` hook -> Use in component
 - **State**: Server state (TanStack Query) / Global (Zustand) / Local (useState)
 
-## 📂 Source of Truth
-- **Auth State**: Zustand (`stores/auth.ts`)
+### Source of Truth
 - **Server Data**: TanStack Query (cached, auto-refetch)
 - **Styles**: Tailwind utility classes + shadcn/ui components
 - **Types**: TypeScript interfaces (strict mode enabled)
-
-## 🎁 Starter Template for New Projects
-Location: `symfony-starter-template/` (23KB archive)
-
-**Copy to new projects for:**
-- PHPStan level 9 + CustomOperationAttributeRule (enforced API docs)
-- PHP-CS-Fixer (PSR-12 + Symfony, strict types enforced)
-- Rector (automated refactoring)
-- API Platform + Custom Controllers (hybrid with unified OpenAPI)
-- CI/CD (GitHub Actions with all checks)
-- Use: `./setup.sh my-project` or copy files manually

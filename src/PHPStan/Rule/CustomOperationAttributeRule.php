@@ -48,8 +48,7 @@ class CustomOperationAttributeRule implements Rule
             RuleErrorBuilder::message(
                 sprintf(
                     'Controller "%s" contains API routes but is missing the #[CustomOperation] attribute. ' .
-                    'Add the attribute to document these endpoints in the API specification. ' .
-                    'See backend/docs/API_PLATFORM_GUIDELINES.md for details.',
+                    'Add the attribute to document these endpoints in the API specification.',
                     $classReflection->getDisplayName()
                 )
             )

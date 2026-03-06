@@ -173,5 +173,4 @@ final class AuthController extends AbstractController
 
 ## Resources
 
-- See `AGENTS.md` for full coding conventions and architecture guidelines
 - See `docs/API_PLATFORM.md` for API Platform guide (when to use, examples, reference)

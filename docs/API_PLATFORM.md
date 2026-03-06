@@ -240,9 +240,6 @@ GET /api/campaigns?page=2&itemsPerPage=50
 ## Common Commands
 
 ```bash
-# View API docs
-open https://api.sc.local/api/docs
-
 # Export OpenAPI spec
 php bin/console api:openapi:export --yaml > openapi.yaml
 

@@ -9,8 +9,6 @@ use Attribute;
  *
  * Use this attribute on controller classes that implement non-RESTful endpoints.
  * All routes in the controller will be automatically added to the OpenAPI specification.
- *
- * @see backend/docs/API_PLATFORM_GUIDELINES.md for usage guidelines
  */
 #[Attribute(Attribute::TARGET_CLASS)]
 class CustomOperation
